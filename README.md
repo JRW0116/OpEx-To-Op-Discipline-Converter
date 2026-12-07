@@ -17,7 +17,7 @@ Open http://localhost:8080. Netlify publishes `public/`, with no build command. 
 
 - Four mechanisms: operating infrastructure, governance, scalable capability, digital execution.
 - Explicit 0–4 maturity ratings and evidence notes; unanswered ratings never count as zero.
-- Selectable target, transparent equally weighted scoring, gap-prioritized actions.
+- Enterprise-deployed target (level 3), transparent equally weighted scoring, gap-prioritized actions.
 - Editable owners and first review dates; 30/60/90-day implementation sequence.
 - Browser-local persistence, JSON backup/restore, CSV action plan and print/PDF.
 - Responsive, keyboard-accessible controls and safe text rendering.
