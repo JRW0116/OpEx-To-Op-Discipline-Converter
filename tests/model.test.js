@@ -5,3 +5,5 @@ test('fully embedded produces 100 and no gaps',()=>{const r=assess(ratings(4),4)
 test('mixed ratings score equally and prioritize largest gaps',()=>{const a=ratings(3);a.standard=0;a.sop=1;const r=assess(a);assert.equal(r.score,67);assert.equal(r.scores[0].score,56);assert.equal(r.actions[0].id,'standard');assert.equal(r.actions[1].id,'sop');});
 test('incomplete and invalid input cannot generate misleading scores',()=>{assert.throws(()=>assess({}));for(const bad of [-1,5,'2',null,NaN])assert.throws(()=>assess({...ratings(2),standard:bad}));assert.throws(()=>assess(ratings(2),5));});
 test('target changes gaps without changing baseline score',()=>{assert.equal(assess(ratings(2),2).actions.length,0);assert.equal(assess(ratings(2),4).actions.length,16);assert.equal(assess(ratings(2),4).score,50);});
+
+test('digital has five dedicated levels and reaches full score at four',()=>{const a=ratings(0);for(const i of allItems.filter(i=>i.pillar==='digital'))a[i.id]=4;assert.equal(assess(a).scores[3].score,100);assert.equal(assess(a).score,25);a.workflow=3;assert.equal(assess(a).scores[3].score,94);});

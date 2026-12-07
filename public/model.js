@@ -1,4 +1,6 @@
 export const levels = ['Absent','Individual / ad hoc','Site standard','Enterprise deployed','Embedded & sustained'];
+export const digitalLevels = ['Absent/Paper','Digital Paper','Digital across multiple systems','Single site wide depository','Enterprise wide single system'];
+export const scaleFor = pillar => pillar === 'digital' ? digitalLevels : levels;
 export const pillars = [
  {id:'methods',name:'Operating infrastructure',short:'Methods',description:'Move standard work and improvement methods from the classroom into everyday execution.',owner:'Operations leader',items:[
  ['standard','Standard work at the point of execution','Current standards are accessible, used and revised with operators.','Select one critical process; co-create standard work with operators and verify it at the point of use.','Percentage of sampled jobs following current standard work'],
@@ -28,10 +30,10 @@ export const pillars = [
 export const allItems = pillars.flatMap(p=>p.items.map(i=>({id:i[0],title:i[1],description:i[2],action:i[3],metric:i[4],pillar:p.id,owner:p.owner})));
 export function assess(answers,target=3){
  if(!Number.isInteger(target)||target<1||target>4) throw Error('Invalid target');
- const complete=allItems.every(i=>Number.isInteger(answers[i.id])&&answers[i.id]>=0&&answers[i.id]<=4);
+ const complete=allItems.every(i=>Number.isInteger(answers[i.id])&&answers[i.id]>=0&&answers[i.id]<scaleFor(i.pillar).length);
  if(!complete) throw Error('Complete all 16 ratings before generating a plan.');
- const scores=pillars.map(p=>{const mean=p.items.reduce((sum,i)=>sum+answers[i[0]],0)/4;return {...p,mean,score:Math.round(mean*25),gap:Math.max(0,target-mean)};});
- const score=Math.round(scores.reduce((s,p)=>s+p.mean,0)/4*25);
+ const scores=pillars.map(p=>{const mean=p.items.reduce((sum,i)=>sum+answers[i[0]],0)/4;return {...p,mean,score:Math.round(mean/(scaleFor(p.id).length-1)*100),gap:Math.max(0,target-mean)};});
+ const score=Math.round(scores.reduce((s,p)=>s+p.mean/(scaleFor(p.id).length-1)*100,0)/4);
  const actions=allItems.filter(i=>answers[i.id]<target).map(i=>({...i,current:answers[i.id],gap:target-answers[i.id]})).sort((a,b)=>b.gap-a.gap||allItems.indexOf(allItems.find(i=>i.id===a.id))-allItems.indexOf(allItems.find(i=>i.id===b.id)));
- return {score,scores,actions,stage:score<25?'Individual effort':score<50?'Local foundations':score<75?'Repeatable execution':score<100?'Enterprise discipline':'Embedded & sustained',weakest:[...scores].sort((a,b)=>a.mean-b.mean)[0],target};
+ return {score,scores,actions,stage:score<25?'Individual effort':score<50?'Local foundations':score<75?'Repeatable execution':score<100?'Enterprise discipline':'Embedded & sustained',weakest:[...scores].sort((a,b)=>a.score-b.score)[0],target};
 }

@@ -16,7 +16,7 @@ Open http://localhost:8080. Netlify publishes `public/`, with no build command. 
 ## Features
 
 - Four mechanisms: operating infrastructure, governance, scalable capability, digital execution.
-- Explicit 0–4 maturity ratings and evidence notes; unanswered ratings never count as zero.
+- Explicit 0–4 maturity ratings and a dedicated 0–4 digital scale and evidence notes; unanswered ratings never count as zero.
 - Enterprise-deployed target (level 3), transparent equally weighted scoring, gap-prioritized actions.
 - Editable owners and first review dates; 30/60/90-day implementation sequence.
 - Browser-local persistence, JSON backup/restore, CSV action plan and print/PDF.
@@ -34,4 +34,4 @@ Add a link on the Tools page titled **OpEx to Disciplined Execution Converter**,
 
 ## Scoring limitations
 
-This is an illustrative planning framework, not a validated diagnostic or causal model. Each practice has equal weight; each mechanism has four practices. Scores are the average 0–4 rating multiplied by 25. Gaps rank by target minus current rating (floored at zero), then framework order. Roadmap phases are suggested work, not performance forecasts. The research figures supplied in the brief are contextual only and do not enter calculations.
+This is an illustrative planning framework, not a validated diagnostic or causal model. Each practice has equal weight; each mechanism has four practices. Mechanism scores are average ratings divided by the scale maximum (4 for all mechanisms), multiplied by 100. The overall score equally weights the four unrounded mechanism scores. Previous digital ratings are cleared on load so users can reassess against the new scale. Gaps rank by target minus current rating (floored at zero), then framework order. Roadmap phases are suggested work, not performance forecasts. The research figures supplied in the brief are contextual only and do not enter calculations.
