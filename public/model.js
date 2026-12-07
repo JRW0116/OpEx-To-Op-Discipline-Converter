@@ -1,5 +1,5 @@
 export const levels = ['Absent','Individual / ad hoc','Site standard','Enterprise deployed','Embedded & sustained'];
-export const digitalLevels = ['Absent/Paper','Digital Paper','Digital across multiple systems','Single site wide depository','Enterprise wide single system'];
+export const digitalLevels = ['Absent/Paper','Digital Paper','Digital across multiple systems','Single site wide depository','Several site wide systems','Single enterprise wide system'];
 export const scaleFor = pillar => pillar === 'digital' ? digitalLevels : levels;
 export const pillars = [
  {id:'methods',name:'Operating infrastructure',short:'Methods',description:'Move standard work and improvement methods from the classroom into everyday execution.',owner:'Operations leader',items:[
