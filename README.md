@@ -35,3 +35,9 @@ Add a link on the Tools page titled **Operational Discipline Diagnostic**, point
 ## Scoring limitations
 
 This is an illustrative planning framework, not a validated diagnostic or causal model. Each practice has equal weight; each mechanism has four practices. Mechanism scores are average ratings divided by the scale maximum (4 for the first three mechanisms, 5 for digital), multiplied by 100. The overall score equally weights the four unrounded mechanism scores. Previous digital ratings are cleared on load so users can reassess against the new scale. Gaps rank by target minus current rating (floored at zero), then framework order. Roadmap phases are suggested work, not performance forecasts. The research figures supplied in the brief are contextual only and do not enter calculations.
+
+## Netlify Identity forms
+
+The app bundles the official @netlify/identity SDK. Invitations open a password setup form; recovery links open a new password form. Sign in includes Forgot password and sign out. The SDK verifies email tokens and handles sessions; passwords and invite tokens are never stored by app code. Identity operates only on the Netlify origin. GitHub Pages and localhost link to that app. Admin status is read from Identity roles; it does not itself introduce privileged features or cloud storage.
+
+Run `npm ci` and `npm run build` after changes to src/auth.js. Netlify builds automatically; commit generated public/auth.js and docs/ for GitHub Pages. Passwords must be entered by the account owner.
