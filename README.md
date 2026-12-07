@@ -1,4 +1,4 @@
-# OpEx to Disciplined Execution Converter
+# Operational Discipline Diagnostic
 
 A QIP planning tool that turns the four enterprise OpEx mechanisms into a 16-practice assessment and a 30/60/90-day execution roadmap.
 
@@ -30,7 +30,7 @@ Enabling Netlify Identity or provisioning a database alone will not add login or
 
 ## Squarespace
 
-Add a link on the Tools page titled **OpEx to Disciplined Execution Converter**, pointing to the published Netlify URL. `squarespace-embed.html` is an optional iframe template after replacing its URL placeholder. The Netlify frame-ancestors policy allows the QIP Squarespace site and qualityinpractice.solutions domains.
+Add a link on the Tools page titled **Operational Discipline Diagnostic**, pointing to the published Netlify URL. `squarespace-embed.html` is an optional iframe template after replacing its URL placeholder. The Netlify frame-ancestors policy allows the QIP Squarespace site and qualityinpractice.solutions domains.
 
 ## Scoring limitations
 
