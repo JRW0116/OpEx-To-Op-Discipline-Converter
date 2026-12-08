@@ -1,5 +1,5 @@
 import {pillars,levels,scaleFor,allItems,assess} from './model.js';
-const $=id=>document.getElementById(id), KEY='qip-disciplined-execution-v1';
+const $=id=>document.getElementById(id), KEY='qip-discipline-account-'+encodeURIComponent(window.qipAccount.id);
 const empty=()=>({version:3,organization:'',scope:'',target:3,answers:{},evidence:{},owners:{},dates:{}});
 let state=empty(),step=0,generated=false;
 function validate(x){if(!x||![1,2,3].includes(x.version)||typeof x.organization!=='string'||typeof x.scope!=='string'||x.organization.length>120||x.scope.length>160||![2,3,4].includes(x.target))throw Error('Invalid assessment backup.');for(const k of ['answers','evidence','owners','dates'])if(!x[k]||typeof x[k]!=='object'||Array.isArray(x[k]))throw Error('Invalid assessment data.');for(const [id,v]of Object.entries(x.answers))if(!allItems.some(i=>i.id===id)||!Number.isInteger(v)||v<0||v>5)throw Error('Invalid rating.');for(const k of ['evidence','owners','dates'])for(const [id,v]of Object.entries(x[k]))if(!allItems.some(i=>i.id===id)||typeof v!=='string'||v.length>500)throw Error('Invalid assessment details.');if(x.version<3){for(const item of allItems.filter(i=>i.pillar==='digital'))delete x.answers[item.id];x.version=3;}for(const item of allItems){if(x.answers[item.id]!==undefined&&x.answers[item.id]>=scaleFor(item.pillar).length)throw Error('Invalid rating for this scale.');}return x;}
@@ -21,3 +21,10 @@ $('previous').onclick=()=>{step=Math.max(0,step-1);render();};$('next').onclick=
 $('export').onclick=()=>download('qip-assessment.json',JSON.stringify(state,null,2),'application/json');$('import').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>100000)throw Error('Backup is too large.');const next=validate(JSON.parse(await f.text()));state=next;generated=false;$('results').hidden=true;step=0;hydrate();render();save();$('message').textContent='Backup restored.';}catch(err){$('message').textContent=err.message;}e.target.value='';};
 $('reset').onclick=()=>$('reset-dialog').showModal();$('cancel-reset').onclick=()=>$('reset-dialog').close();$('confirm-reset').onclick=()=>{state=empty();generated=false;step=0;$('results').hidden=true;$('reset-dialog').close();hydrate();render();save();$('message').textContent='New assessment started.';};$('demo').onclick=()=>{if(Object.keys(state.answers).length){$('message').textContent='Start a new assessment before loading the example to preserve your work.';return;}state={...empty(),organization:'Example · Enterprise OpEx',scope:'Six manufacturing sites'};allItems.forEach((a,i)=>state.answers[a.id]=[2,1,2,2,2,1,1,2,2,1,0,1,1,0,1,0][i]);hydrate();render();save();renderResults();$('message').textContent='Example loaded. Replace these ratings with your operating evidence.';};
 hydrate();render();
+
+export const assessmentWorkspace={read:()=>structuredClone(state),load:data=>{state=validate(structuredClone(data));generated=false;$('results').hidden=true;step=0;hydrate();render();save();}};
+
+if(localStorage.getItem('qip-disciplined-execution-v1')){
+ $('legacy-draft').hidden=false;
+ $('legacy-draft').onclick=()=>{if(!confirm('Import the draft created before account login was required? This replaces your current browser draft.'))return;try{assessmentWorkspace.load(JSON.parse(localStorage.getItem('qip-disciplined-execution-v1')));$('message').textContent='Previous browser draft imported. Use Save assessment to add it to your account.';}catch{$('message').textContent='The previous draft could not be imported.';}};
+}
